@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Protocol</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at top, #1f1f1f, #0d0d0d 70%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.05);
+    padding: 35px 25px;
+    border-radius: 22px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 60px rgba(255,46,99,0.15);
+    text-align: center;
+}
+
+h1 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 13px;
+    opacity: 0.6;
+    margin-bottom: 22px;
+}
+
+p {
+    font-size: 14px;
+    opacity: 0.85;
+    margin: 6px 0;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    margin-top: 14px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff2e63, #ff6f91);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.hidden { display: none; }
+
+.message {
+    margin-top: 25px;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff2e63, #ff6f91);
+    box-shadow: 0 0 30px rgba(255,46,99,0.4);
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+}
+
+.response {
+    margin-top: 18px;
+    font-size: 14px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+.error {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #ff6f91;
+}
+
+.nameHighlight {
+    background: linear-gradient(135deg, #ff2e63, #ff6f91);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="dynamicTitle"></h1>
+    <div class="subtitle">Valentine’s Protocol</div>
+
+    <!-- CHALLENGE SECTION -->
+    <div id="challengeSection">
+        <p>You said you're disciplined. Gym menace.</p>
+        <p>Let’s verify.</p>
+
+        <p><strong>Challenge:</strong></p>
+        <p>14 pushups.</p>
+        <p>Record proof. Send it.</p>
+        <p>Password unlocks after verification.</p>
+    </div>
+
+    <!-- PASSWORD SECTION -->
+    <div id="passwordSection">
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <button onclick="checkPassword()">Unlock</button>
+
+        <div id="errorText" class="error hidden">
+            That wasn’t it. Try again.
+        </div>
+    </div>
+
+    <!-- SECRET MESSAGE -->
+    <div id="secretContent" class="hidden">
+        <div class="message">
+            You carry discipline like it’s effortless,<br>
+            intelligence like it’s natural,<br>
+            and that quiet confidence like you know exactly what you’re doing.<br><br>
+            I don’t rush good things.<br>
+            I build them.<br><br>
+            Happy Valentine's<br><br>
+            Let’s see how well you handle a slow burn.
+        </div>
+
+        <button onclick="impressed()">Are you impressed?</button>
+
+        <div id="responseText" class="response hidden">
+            I thought so.<br>
+            Don’t worry — this was just the warm-up.<br>
+            The real challenge happens when we meet.
+        </div>
+    </div>
+
+</div>
+
+<script>
+const name = "Srushti";
+const correctPassword = "slowburn";
+
+document.getElementById("dynamicTitle").innerHTML =
+    `Hey <span class="nameHighlight">${name}</span>.`;
+
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+
+    if (input.toLowerCase() === correctPassword) {
+        document.getElementById("secretContent").classList.remove("hidden");
+        document.getElementById("errorText").classList.add("hidden");
+    } else {
+        document.getElementById("errorText").classList.remove("hidden");
+    }
+}
+
+function impressed() {
+    document.getElementById("responseText").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
